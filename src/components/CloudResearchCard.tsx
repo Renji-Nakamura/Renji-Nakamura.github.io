@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Bot, GitBranch, Cpu, Workflow } from 'lucide-react';
+import { ArrowUpRight, Bot, Cloud, Cpu, GitBranch, Workflow } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import DecryptedText from '@/components/DecryptedText';
 
@@ -26,7 +26,7 @@ export default function CloudResearchCard() {
             >
               <DecryptedText triggerOnView duration={900}>Cloud Research Infrastructure</DecryptedText>
             </motion.h3>
-            <p className="text-sm text-muted-foreground font-medium mt-1">AIエージェントによるクラウド実験基盤</p>
+            <p className="text-sm text-muted-foreground font-medium mt-1">AI駆動の非同期クラウド研究基盤</p>
           </div>
           <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-foreground group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 shrink-0">
             <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -41,8 +41,8 @@ export default function CloudResearchCard() {
             </div>
             <div className="h-px w-2 sm:w-6 bg-border shrink-0" />
             <div className="flex flex-col items-center bg-card px-1.5 py-3 sm:px-3 rounded-xl shadow-sm border border-border/40 border-t-2 border-t-indigo-500 min-w-0 flex-1 max-w-[100px]">
-              <GitBranch size={20} className="text-indigo-500 mb-1" />
-              <span className="text-[9px] sm:text-[10px] font-mono text-center leading-tight">GitHub<br />Code Ref</span>
+              <Cloud size={20} className="text-indigo-500 mb-1" />
+              <span className="text-[9px] sm:text-[10px] font-mono text-center leading-tight">Cloudflare<br />Control</span>
             </div>
             <div className="h-px w-2 sm:w-6 bg-border shrink-0" />
             <div className="flex flex-col items-center bg-card px-1.5 py-3 sm:px-3 rounded-xl shadow-sm border border-border/40 min-w-0 flex-1 max-w-[100px]">
@@ -52,13 +52,13 @@ export default function CloudResearchCard() {
           </div>
           <div className="absolute bottom-2 text-[8px] sm:text-[9px] tracking-widest text-muted-foreground/70 uppercase font-mono flex items-center space-x-1">
             <Workflow size={10} className="text-indigo-500" />
-            <span>Asynchronous Experiment Pipeline</span>
+            <span>Async Execution</span><span className="mx-1">·</span><GitBranch size={10} /><span>GitHub</span>
           </div>
         </div>
 
         <div className="relative z-10">
           <p className="text-sm text-muted-foreground leading-relaxed font-normal line-clamp-3">
-            リモートAIエージェントとクラウドGPUを分離し、実験の非同期実行・状態管理・成果物回収を検証。ローカルPCや人間による手動の実行仲介への依存を減らす研究実験基盤。
+            AIと計算資源を分離。非同期GPU実験、別セッションからの結果回収・独立検証を実証した研究基盤。
           </p>
           <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs text-indigo-600 font-medium">
             <span>システム構成・検証結果</span>
