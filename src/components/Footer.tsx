@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
+import { Github, Mail, ArrowUpRight } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -29,18 +29,7 @@ export default function Footer() {
           </a>
 
           <a 
-            href="https://linkedin.com/in/renji" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="group inline-flex items-center space-x-1.5 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <Linkedin size={16} />
-            <span>LinkedIn</span>
-            <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-          </a>
-
-          <a 
-            href="mailto:contact@renji.dev" 
+            href="mailto:s031x116@s.iwate-pu.ac.jp"
             className="group inline-flex items-center space-x-1.5 text-muted-foreground hover:text-primary transition-colors"
           >
             <Mail size={16} />
