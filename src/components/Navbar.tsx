@@ -11,13 +11,16 @@ export default function Navbar() {
   const isArxivist = location.pathname.includes('/project/arxivist');
   const isMetalGroundDocs = location.pathname.includes('/project/metalground/docs') || location.pathname.includes('/metalground-docs');
   const isMetalGround = location.pathname.includes('/project/metalground') && !isMetalGroundDocs;
-  const isDetail = isAgentOptics || isWagtail || isArxivist || isMetalGround || isMetalGroundDocs;
-  const projectName = isAgentOptics ? 'AgentOptics' : isWagtail ? 'Cafe Wagtail' : isArxivist ? 'Project Arxivist' : (isMetalGround || isMetalGroundDocs) ? 'MetalGround' : '';
+  const isCloudResearch = location.pathname === '/project/cloud-research';
+  const isDetail = isAgentOptics || isWagtail || isArxivist || isMetalGround || isMetalGroundDocs || isCloudResearch;
+  const projectName = isCloudResearch ? 'Cloud Research Infrastructure' : isAgentOptics ? 'AgentOptics' : isWagtail ? 'Cafe Wagtail' : isArxivist ? 'Project Arxivist' : (isMetalGround || isMetalGroundDocs) ? 'MetalGround' : '';
 
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   // Dynamic accent color and glow shadow per project
-  const progressColorClass = isArxivist
+  const progressColorClass = isCloudResearch
+    ? 'bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.6)]'
+    : isArxivist
     ? 'bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]'
     : isAgentOptics
     ? 'bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.6)]'
@@ -84,16 +87,16 @@ export default function Navbar() {
         />
       )}
       <div className="max-w-6xl mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
+        <div className={`flex items-center space-x-2 ${isCloudResearch ? "min-w-0" : ""}`}>
           <Link
             to="/"
-            className="text-lg font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity outline-none"
+            className={`font-bold tracking-tight text-foreground hover:opacity-80 transition-opacity outline-none ${isCloudResearch ? "text-sm sm:text-lg whitespace-nowrap shrink-0" : "text-lg"}`}
           >
             Renji Nakamura
           </Link>
           {isDetail && (
             <>
-              <ChevronRight size={14} className="text-muted-foreground/60" />
+              <ChevronRight size={14} className="text-muted-foreground/60 shrink-0" />
               {isMetalGroundDocs ? (
                 <Link
                   to="/project/metalground"
@@ -106,7 +109,12 @@ export default function Navbar() {
                 </Link>
               ) : (
                 <Badge variant="secondary" className="text-xs font-medium text-muted-foreground truncate max-w-[120px] sm:max-w-none">
-                  {projectName}
+                  {isCloudResearch ? (
+                    <>
+                      <span className="sm:hidden">Cloud R&amp;D</span>
+                      <span className="hidden sm:inline">{projectName}</span>
+                    </>
+                  ) : projectName}
                 </Badge>
               )}
 
@@ -150,10 +158,12 @@ export default function Navbar() {
               onClick={() => playTerminalBeep()}
               state={{ 
                 scrollTo: 'projects',
-                projectId: isAgentOptics ? 'agentoptics' : isArxivist ? 'arxivist' : isMetalGround ? 'metalground' : 'wagtail'
+                projectId: isCloudResearch ? 'cloud-research' : isAgentOptics ? 'agentoptics' : isArxivist ? 'arxivist' : isMetalGround ? 'metalground' : 'wagtail'
               }}
               className={`transition-colors font-semibold ${
-                isArxivist
+                isCloudResearch
+                  ? 'text-indigo-600 hover:text-indigo-500'
+                  : isArxivist
                   ? 'text-red-500 hover:text-red-500/80'
                   : isAgentOptics
                   ? 'text-agent hover:text-agent/80'
@@ -162,7 +172,12 @@ export default function Navbar() {
                   : 'text-primary hover:text-primary/80'
               }`}
             >
-              プロジェクト一覧へ
+              {isCloudResearch ? (
+                <>
+                  <span className="sm:hidden whitespace-nowrap">一覧へ</span>
+                  <span className="hidden sm:inline">プロジェクト一覧へ</span>
+                </>
+              ) : "プロジェクト一覧へ"}
             </Link>
           ) : (
             <>

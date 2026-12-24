@@ -8,6 +8,7 @@ import AgentOpticsDetail from '@/pages/AgentOpticsDetail';
 import ArxivistDetail from '@/pages/ArxivistDetail';
 import MetalGroundDetail from '@/pages/MetalGroundDetail';
 import MetalGroundDocs from '@/pages/MetalGroundDocs';
+import CloudResearchDetail from '@/pages/CloudResearchDetail';
 
 export default function App() {
   const location = useLocation();
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/project/agentoptics" element={<AgentOpticsDetail />} />
             <Route path="/project/arxivist" element={<ArxivistDetail />} />
             <Route path="/project/metalground" element={<MetalGroundDetail />} />
+            <Route path="/project/cloud-research" element={<CloudResearchDetail />} />
             <Route path="/project/metalground/docs" element={<MetalGroundDocs />} />
             <Route path="/metalground-docs" element={<MetalGroundDocs />} />
           </Routes>

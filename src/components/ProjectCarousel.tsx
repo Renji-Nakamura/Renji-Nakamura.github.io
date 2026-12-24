@@ -5,6 +5,7 @@ import ProjectCard from '@/components/ProjectCard';
 import AgentOpticsCard from '@/components/AgentOpticsCard';
 import ArxivistCard from '@/components/ArxivistCard';
 import MetalGroundCard from '@/components/MetalGroundCard';
+import CloudResearchCard from '@/components/CloudResearchCard';
 import SectionHeader from '@/components/SectionHeader';
 import { playTerminalBeep } from '@/lib/mfp/useTerminalSound';
 import { cn } from '@/lib/utils';
@@ -13,6 +14,7 @@ const SCROLL_STORAGE_KEY = 'portfolio_carousel_scroll';
 const ACTIVE_ID_STORAGE_KEY = 'portfolio_carousel_active_id';
 
 const projectItems = [
+  { id: 'cloud-research', component: <CloudResearchCard /> },
   { id: 'wagtail', component: <ProjectCard /> },
   { id: 'agentoptics', component: <AgentOpticsCard /> },
   { id: 'arxivist', component: <ArxivistCard /> },
